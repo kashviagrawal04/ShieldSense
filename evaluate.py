@@ -3,11 +3,11 @@ import numpy as np, pickle, json, sys
 from env import WearableEnv, BATTERY_J
 from policies import Fixed, Threshold, ShieldOnly
 
-N_TEST = int(sys.argv[1]) if len(sys.argv) > 1 else 200
-TEST_SEEDS = range(900_000, 900_000 + N_TEST)
+TEST_SEEDS = range(900_000, 900_200)
 
 
-def run(policy, shield, seeds=TEST_SEEDS, **kw):
+def run(policy, shield, seeds=None, **kw):
+    seeds = TEST_SEEDS if seeds is None else seeds
     rows = []
     kw.setdefault("base_cap", getattr(policy, "base_cap", 60))
     for s in seeds:
@@ -33,6 +33,8 @@ def summarise(name, rows):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1:
+        TEST_SEEDS = range(900_000, 900_000 + int(sys.argv[1]))
     import glob
     ctrls = [(Fixed(1), False), (Fixed(2), False), (Fixed(5), False), (Fixed(10), False), (Fixed(20), False),
              (Fixed(30), False), (Fixed(60), False), (Threshold(), False)]

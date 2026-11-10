@@ -68,6 +68,32 @@ Re-verified on 200 sessions (1,368 events): 0 missed, 0.41 s mean, 6 s worst, 22
 
 Figures: `figures/fig1_tradeoff.png`, `fig2_missed.png`, `fig3_example.png`, `fig4_low_battery.png`.
 
+## 3b. Preliminary results on real recordings
+
+Two real overnight recordings, converted with `convert_datasets.py`: **Apnea-ECG a01**
+(severe apnea, SpO₂ < 90 % for 45 % of the night; HR derived from ECG) and **UCDDB ucddb002**
+(mild; SpO₂ and oximeter pulse). 20 random 2-hour windows per record. A critical event is
+SpO₂ < 90 % or HR > 130 bpm sustained for **≥ 10 s** (clinical scoring convention).
+Agents trained on synthetic data are applied **unchanged** (transfer test).
+
+| Controller | a01 missed | a01 battery | ucddb002 missed | ucddb002 battery |
+|---|---|---|---|---|
+| Fixed 2 s | 0 / 2,776 | 7.5 d | 0 / 26 | 7.5 d |
+| Fixed 5 s | 0 | 17.9 d | 0 | 17.9 d |
+| Fixed 10 s | 0 | 33.5 d | 0 | 33.5 d |
+| Threshold rule (prior-art style) | 1,673 | 22.1 d | 7 | 53.9 d |
+| RL, no shield | 862 | 21.3 d | 13 | 16.8 d |
+| **RL + shield (cap 10 s)** | **0** | 11.0 d | **0** | 8.4 d |
+
+**Holds on real data:** zero missed events; worst-case delay within the guaranteed bound
+(6 s ≤ 10 s); fastest detection apart from fixed 1–2 s (0.2–1.1 s mean); the shield is essential
+(the unshielded agent missed 862 and 13 events).
+
+**Does not yet hold:** the battery advantage seen in simulation. The risk thresholds and the agent
+were tuned on synthetic signals; real patients sit at 92–94 % SpO₂ for long periods, so the system
+stays alert and samples fast. Next step: train and calibrate on a subset of real patients (with a
+per-patient baseline in the risk score) and test on held-out patients from UCDDB and Apnea-ECG.
+
 ## 4. What is new vs prior art
 
 | Already exists | Source |
@@ -87,9 +113,9 @@ Figures: `figures/fig1_tradeoff.png`, `fig2_missed.png`, `fig3_example.png`, `fi
 
 ## 5. Limitations (state these honestly)
 
-- **Synthetic data.** Signals come from a physiological generator (`data.py`). PhysioNet
-  was not reachable from the build environment. Re-run on real recordings with
-  `real_data.py` before publishing or filing.
+- **Mostly synthetic data.** The main results come from a physiological generator (`data.py`).
+  Real-data results (Section 3b) cover only two recordings so far and show the battery advantage
+  does not yet transfer; full evaluation on all UCDDB and Apnea-ECG records is pending.
 - **Energy model is datasheet-based**, not measured: 2 mJ per reading, 0.03 mW sleep (`env.py`).
 - **Trade-off context:** fixed 10 s sampling also missed nothing and uses less power, but is
   ~11× slower to detect on average. The contribution is fast (≈ 0.4 s mean) detection with a
@@ -112,7 +138,16 @@ python make_figures.py                  # -> figures/
 ```
 
 ### Using real data
-Export recordings as CSV with columns `time_s,hr,spo2` (any rate ≥ 1 Hz), then:
+Convert the PhysioNet datasets (UCDDB, Apnea-ECG) and evaluate:
+```bash
+pip install wfdb mne neurokit2 pandas
+python convert_datasets.py --apnea-ecg PATH/apnea-ecg-database-1.0.0 --ucddb PATH/ucddb-1.0.0/files --out datasets_csv
+python evaluate_real.py datasets_csv 20      # 20 random 2-h windows per record -> results_real.json
+```
+Datasets: [UCDDB](https://physionet.org/content/ucddb/1.0.0/) ·
+[Apnea-ECG](https://physionet.org/content/apnea-ecg/1.0.0/) (open access, ODC-By 1.0).
+
+Any other recording works if exported as CSV with columns `time_s,hr,spo2` (any rate ≥ 1 Hz):
 ```python
 from real_data import CSVSource
 from env import WearableEnv
@@ -132,7 +167,9 @@ numerics, or pulse-oximeter logs (e.g. O2Ring CSV export).
 | `evaluate.py` | Compare all controllers on held-out sessions |
 | `reserve_test.py` | Low-battery experiment |
 | `make_figures.py` | Result figures |
-| `real_data.py` | CSV loader for real recordings |
+| `real_data.py` | CSV loader for real recordings (events must last ≥ 10 s) |
+| `convert_datasets.py` | Converts PhysioNet UCDDB and Apnea-ECG to ShieldSense CSVs + event labels |
+| `evaluate_real.py` | Compares all controllers on real recordings |
 | `run_all.py` | Reproduce everything |
 | `q_*.pkl` | Trained agents |
 

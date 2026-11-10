@@ -40,8 +40,11 @@ def load_csv(path):
 class CSVSource:
     """Returns random windows of `duration_s` seconds from a set of recordings."""
 
-    def __init__(self, paths):
+    def __init__(self, paths, min_event_s=10):
+        """min_event_s: a critical episode counts only if it lasts >= this long
+        (clinical scoring convention: desaturation events are >= 10 s)."""
         self.recs = [load_csv(p) for p in paths]
+        self.min_event_s = min_event_s
 
     def __call__(self, seed, duration_s):
         rng = np.random.default_rng(seed)
@@ -52,4 +55,5 @@ class CSVSource:
         s = int(rng.integers(0, len(hr) - duration_s))
         hr, spo2 = hr[s:s + duration_s], spo2[s:s + duration_s]
         critical = (spo2 < 90) | (hr > 130)
-        return hr, spo2, _extract_events(critical, spo2)
+        events = [e for e in _extract_events(critical, spo2) if e.end - e.start + 1 >= self.min_event_s]
+        return hr, spo2, events
