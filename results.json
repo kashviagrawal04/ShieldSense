@@ -1,0 +1,156 @@
+[
+ {
+  "name": "Fixed 1s",
+  "events": 685,
+  "missed": 0,
+  "miss_pct": 0.0,
+  "mean_delay": 0.0,
+  "p95_delay": 0.0,
+  "max_delay": 0.0,
+  "power_mw": 2.030277816363625,
+  "battery_days": 3.7966889413880898
+ },
+ {
+  "name": "Fixed 2s",
+  "events": 685,
+  "missed": 0,
+  "miss_pct": 0.0,
+  "mean_delay": 0.5109489051094891,
+  "p95_delay": 1.0,
+  "max_delay": 1.0,
+  "power_mw": 1.0304167245451517,
+  "battery_days": 7.480792139448202
+ },
+ {
+  "name": "Fixed 5s",
+  "events": 685,
+  "missed": 0,
+  "miss_pct": 0.0,
+  "mean_delay": 1.9474452554744526,
+  "p95_delay": 4.0,
+  "max_delay": 4.0,
+  "power_mw": 0.4303333796360718,
+  "battery_days": 17.912469025415103
+ },
+ {
+  "name": "Fixed 10s",
+  "events": 685,
+  "missed": 0,
+  "miss_pct": 0.0,
+  "mean_delay": 4.502189781021897,
+  "p95_delay": 9.0,
+  "max_delay": 9.0,
+  "power_mw": 0.2303055979997194,
+  "battery_days": 33.47002157256606
+ },
+ {
+  "name": "Fixed 20s",
+  "events": 685,
+  "missed": 2,
+  "miss_pct": 0.291970802919708,
+  "mean_delay": 9.31185944363104,
+  "p95_delay": 18.0,
+  "max_delay": 19.0,
+  "power_mw": 0.13029170718155375,
+  "battery_days": 59.16211783603565
+ },
+ {
+  "name": "Fixed 30s",
+  "events": 685,
+  "missed": 27,
+  "miss_pct": 3.9416058394160585,
+  "mean_delay": 13.626139817629179,
+  "p95_delay": 28.0,
+  "max_delay": 29.0,
+  "power_mw": 0.09695374357549612,
+  "battery_days": 79.50526765715854
+ },
+ {
+  "name": "Fixed 60s",
+  "events": 685,
+  "missed": 177,
+  "miss_pct": 25.83941605839416,
+  "mean_delay": 22.21062992125984,
+  "p95_delay": 50.0,
+  "max_delay": 59.0,
+  "power_mw": 0.06361577996944034,
+  "battery_days": 121.17014578829738
+ },
+ {
+  "name": "Threshold rule",
+  "events": 685,
+  "missed": 94,
+  "miss_pct": 13.722627737226277,
+  "mean_delay": 15.258883248730964,
+  "p95_delay": 42.5,
+  "max_delay": 56.0,
+  "power_mw": 0.1406264758994293,
+  "battery_days": 54.81423952375825
+ },
+ {
+  "name": "Shield only, cap 60s",
+  "events": 685,
+  "missed": 65,
+  "miss_pct": 9.489051094890511,
+  "mean_delay": 11.825806451612904,
+  "p95_delay": 41.0,
+  "max_delay": 58.0,
+  "power_mw": 0.09151132101680762,
+  "battery_days": 84.23365817129411
+ },
+ {
+  "name": "Shield only, cap 20s",
+  "events": 685,
+  "missed": 4,
+  "miss_pct": 0.583941605839416,
+  "mean_delay": 3.4552129221732746,
+  "p95_delay": 13.0,
+  "max_delay": 19.0,
+  "power_mw": 0.16780802889290133,
+  "battery_days": 45.9354262378766
+ },
+ {
+  "name": "RL (no shield)",
+  "events": 685,
+  "missed": 5,
+  "miss_pct": 0.7299270072992701,
+  "mean_delay": 2.4779411764705883,
+  "p95_delay": 16.0,
+  "max_delay": 37.0,
+  "power_mw": 0.27988470620919487,
+  "battery_days": 27.54110232651254
+ },
+ {
+  "name": "RL + shield, cap 10s",
+  "events": 685,
+  "missed": 0,
+  "miss_pct": 0.0,
+  "mean_delay": 0.4364963503649635,
+  "p95_delay": 2.0,
+  "max_delay": 6.0,
+  "power_mw": 0.3372176691207126,
+  "battery_days": 22.858628236867418
+ },
+ {
+  "name": "RL + shield, cap 20s",
+  "events": 685,
+  "missed": 0,
+  "miss_pct": 0.0,
+  "mean_delay": 0.32992700729927005,
+  "p95_delay": 1.0,
+  "max_delay": 15.0,
+  "power_mw": 0.34317127378802775,
+  "battery_days": 22.462058808846184
+ },
+ {
+  "name": "RL + shield, cap 60s",
+  "events": 685,
+  "missed": 0,
+  "miss_pct": 0.0,
+  "mean_delay": 0.4554744525547445,
+  "p95_delay": 1.0,
+  "max_delay": 32.0,
+  "power_mw": 0.35636477288512625,
+  "battery_days": 21.630458226627542
+ }
+]

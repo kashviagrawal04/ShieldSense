@@ -1,0 +1,29 @@
+[
+ {
+  "mode": "No low-battery handling",
+  "events": 685,
+  "missed": 443,
+  "late_events": 443,
+  "late_missed": 443,
+  "late_detected_pct": 0.0,
+  "mean_runtime_min": 49.548
+ },
+ {
+  "mode": "Conventional battery saver",
+  "events": 685,
+  "missed": 165,
+  "late_events": 606,
+  "late_missed": 165,
+  "late_detected_pct": 72.77227722772277,
+  "mean_runtime_min": 119.98333333333333
+ },
+ {
+  "mode": "Protected escalation reserve (ours)",
+  "events": 685,
+  "missed": 75,
+  "late_events": 606,
+  "late_missed": 75,
+  "late_detected_pct": 87.62376237623762,
+  "mean_runtime_min": 119.98333333333333
+ }
+]
